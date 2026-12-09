@@ -7,22 +7,22 @@ build-backend = "hatchling.build" # 使用 Hatchling 作为构建后端
 
 # ---- 项目元数据与运行时依赖（PEP 621）----
 [project] # 表示下面是项目的基本信息
-name = "KamaClaude" # MY:项目的名称
-version = "0.0.1" # MY:项目的版本号1
-requires-python = ">=3.12,<3.13" # 仅支持 3.12 小版本范围，与 CI/类型检查一致 ，# MY:限制Python的版本
-dependencies = [
-    "pydantic>=2.0",       # 数据校验与序列化（含 JSON 模型等）
-    "python-dotenv>=1.0",  # .env 文件解析
+name = "KamaClaude" # 项目的名称
+version = "0.0.1" # 项目的版本号1
+requires-python = ">=3.12,<3.13" # 仅支持 3.12 小版本范围，与 CI/类型检查一致 ，限制Python的版本
+dependencies = [ # 	声明项目所依赖的第三方库
+    "pydantic>=2.0",       # 数据校验与序列化（含 JSON 模型等） ，	用于数据校验、类型检查等 ，它的作用可以判断传入的参数是否正确，比如（int,int）你传入的是（int,str）就报错
+    "python-dotenv>=1.0",  # .env 文件解析 ， 	用于读取 .env 文件中的配置，它的作用是，假设项目中有.env文件，可以将环境变量加入到Python程序中KAMA_HOST=127.0.0.1
     "anthropic>=0.25",     # Anthropic LLM SDK（流式 + prompt caching）
     "textual>=0.75",       # 终端 UI 框架（kama-tui）
     "httpx[socks]>=0.28.1",
 ]
 
 # 安装后可在 PATH 中执行的入口：`kama` / `kama-core` / `kama-tui`
-[project.scripts]
-kama = "kama_claude.cli.main:main"
-kama-core = "kama_claude.core.app:run"
-kama-tui = "kama_claude.tui.__main__:main"
+[project.scripts] # 定义了三个命令行入口
+kama = "kama_claude.cli.main:main" # 输入 kama -> kama_claude/cli/main.py 执行 main()
+kama-core = "kama_claude.core.app:run" # 输入kama-core -> kama_claude/core/app.py 执行 run()
+kama-tui = "kama_claude.tui.__main__:main" # 输入 kama-tui -> kama_claude/tui/__main__.py 执行 main()
 
 # ---- Hatch：打 wheel 时从 src 布局收录包 ----
 [tool.hatch.build.targets.wheel]
