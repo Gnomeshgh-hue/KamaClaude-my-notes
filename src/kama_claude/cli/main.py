@@ -17,8 +17,10 @@ from kama_claude.core.logging_setup import setup_logging
 
 # CLI 主入口：解析命令行参数并分发到对应子命令
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="kama", description="KamaClaude CLI")
-    parser.add_argument("--version", action="store_true", help="Print version and exit")
+    parser = argparse.ArgumentParser(prog="kama", description="KamaClaude CLI") # 传入两个信息，方便命令行显示作用
+    # 注册--version参数，如果用户输入了这个参数，就将它设置成action =  True，否则就是 action = False
+    # 如果输入uv run kama --help 就会显示help里面的信息
+    parser.add_argument("--version", action="store_true", help="Print version and exit") 
     subparsers = parser.add_subparsers(dest="command")
 
     subparsers.add_parser("ping", help="Ping the core daemon")
