@@ -1,7 +1,9 @@
 from __future__ import annotations
 # 函数的返回值类型尚未定义，但是实际上定义了，却没有在函数的前面而报错，加上这个就不会报错了
 import argparse
+# 解析终端中输入的命令和参数
 import sys
+# 获取 Python 运行环境信息、控制程序退出等
 
 from kama_claude.cli.commands.chat import cmd_chat
 from kama_claude.cli.commands.core import cmd_core_start, cmd_core_status, cmd_core_stop
