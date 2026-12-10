@@ -23,6 +23,8 @@ dependencies = [ # 	声明项目所依赖的第三方库
 kama = "kama_claude.cli.main:main" # 输入 kama -> kama_claude/cli/main.py 执行 main()
 kama-core = "kama_claude.core.app:run" # 输入kama-core -> kama_claude/core/app.py 执行 run()
 kama-tui = "kama_claude.tui.__main__:main" # 输入 kama-tui -> kama_claude/tui/__main__.py 执行 main()
+# 当很多的python文件时，并且他们都各自分布在不同的文件夹里，想要且都想要调用一个python文件时会使用这个，只需要输入相同的from语句就行了
+# 会自动解析找到对应的文件
 
 # ---- Hatch：打 wheel 时从 src 布局收录包 ----
 [tool.hatch.build.targets.wheel]
