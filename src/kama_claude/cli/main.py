@@ -1,5 +1,5 @@
 from __future__ import annotations
-# 这个
+# 函数的返回值类型尚未定义，但是实际上定义了，却没有在函数的前面而报错，加上这个就不会报错了
 import argparse
 import sys
 
